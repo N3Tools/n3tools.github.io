@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-26 -26 148 148" fill="none">
+
+<path d="M-22 63 -6 47V23L23-6H41L56-21 M-16 29V19L19-16H29 M118 32 102 48V73L72 103H55L41 117 M113 65.25V76L76 113H62" stroke="#ffab63" stroke-width="4"/><path fill="#ffab63" d="M24 -19l2-2h6l2 2v6l-2 2h-6l-2-2z"/><circle cx="113" cy="60" r="5.25" stroke="#ffab63" stroke-width="3.5"/>
+<g>
+<path d="M39 77 L43 81 V84 L40 87 H31 L28 90 V92 L31 95 H65 L68 92 V90 L65 87 H56 L53 84 V81 L57 77 Z" fill="#ffab63"/>
+<path d="M31 16 L41 6 H55 L65 16 V46 L55 56 H41 L31 46 Z M13 34 V55 L32 74 H64 L83 55 V34" stroke="#ffab63" stroke-width="10"/>
+</g></svg>

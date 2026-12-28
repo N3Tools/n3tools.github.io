@@ -1,0 +1,15 @@
+**N3** Tools
+
+Desktop apps by Nico Friedrich for offline dictation, meeting transcripts and email. Voice is available as Private Flow. Mail is in private testing.
+
+[**N3** Voice releases](https://github.com/DemonicPsychoII/PrivateFlow/releases/tag/v0.5.61)
+
+**N3** Mail is in private testing.
+
+[en · Offline dictation and meeting transcription for Windows](https://n3tools.github.io/voice/guide.md)
+
+[en · Desktop email with local search and reply drafts](https://n3tools.github.io/mail/guide.md)
+
+[de · Offline diktieren und Besprechungen unter Windows transkribieren](https://n3tools.github.io/de/voice/guide.md)
+
+[de · E-Mail-Programm mit lokaler Suche und Antwortentwürfen](https://n3tools.github.io/de/mail/guide.md)

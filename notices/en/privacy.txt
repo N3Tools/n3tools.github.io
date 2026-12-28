@@ -1,0 +1,19 @@
+This notice covers n3tools.github.io. The desktop apps have their own settings for processing audio, text and email.
+
+Controller
+Nico Friedrich
+Kiefernstr. 7, 86420 Diedorf, Germany
+nico@familiefriedrich.net
+
+Visiting the site
+GitHub Pages hosts these pages. Your browser sends GitHub your IP address, the requested path, the time of the request and browser information. GitHub logs visitors’ IP addresses for security, including when you are signed out. The legal basis for providing this site is my legitimate interest in reliable, secure delivery under Article 6(1)(f) GDPR.
+
+GitHub B.V. and GitHub, Inc. may process this data in the US and other countries. GitHub describes the EU–US Data Privacy Framework and standard contractual clauses as safeguards. GitHub determines retention according to the purpose and its legal obligations. Its Pages documentation gives no fixed period for these security logs.
+
+The site serves its own fonts and images. It has no analytics, advertising, tracking cookies or sign-in. Links to GitHub and LinkedIn open separate sites whose privacy policies apply there.
+
+Email
+If you contact me, I use your address and message to answer your request. Email providers process the message for delivery. My legitimate interest is handling enquiries under Article 6(1)(f) GDPR. For steps you request before entering a contract, Article 6(1)(b) applies. I keep correspondence only as long as needed for the enquiry or a legal retention obligation.
+
+Your rights
+You can request access, correction, erasure, restriction and, where applicable, a portable copy of your data. You can object to processing based on legitimate interests for reasons relating to your situation. Email me using the address above. You can also lodge a complaint with a data protection authority, for example the Bavarian State Office for Data Protection Supervision.

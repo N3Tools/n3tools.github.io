@@ -1,0 +1,19 @@
+Diese Hinweise gelten für n3tools.github.io. Für die Verarbeitung von Ton, Text und E-Mails haben die Desktop-Programme eigene Einstellungen.
+
+Verantwortlicher
+Nico Friedrich
+Kiefernstr. 7, 86420 Diedorf, Deutschland
+nico@familiefriedrich.net
+
+Besuch der Website
+Die Website liegt bei GitHub Pages. Dein Browser übermittelt GitHub deine IP-Adresse, den aufgerufenen Pfad, den Zeitpunkt der Anfrage und Angaben zum Browser. GitHub speichert die IP-Adressen der Besucher aus Sicherheitsgründen auch ohne Anmeldung. Rechtsgrundlage ist mein berechtigtes Interesse, diese Website zuverlässig und sicher bereitzustellen (Art. 6 Abs. 1 lit. f DSGVO).
+
+GitHub B.V. und GitHub, Inc. können diese Daten in den USA und weiteren Ländern verarbeiten. GitHub nennt dafür unter anderem das EU–US Data Privacy Framework und Standardvertragsklauseln. Die Speicherdauer richtet sich bei GitHub nach Zweck und gesetzlichen Pflichten. Die Dokumentation zu GitHub Pages nennt keine feste Frist für diese Sicherheitsprotokolle.
+
+Schriften und Bilder werden direkt von dieser Website geladen. Die Website verwendet keine Analysewerkzeuge, Werbung oder Tracking-Cookies und erfordert keine Anmeldung. Wenn du einem Link zu GitHub oder LinkedIn folgst, gelten dort die jeweiligen Datenschutzhinweise.
+
+E-Mail
+Wenn du mir schreibst, nutze ich deine Adresse und Nachricht zur Beantwortung deiner Anfrage. E-Mail-Anbieter verarbeiten die Nachricht zur Zustellung. Rechtsgrundlage ist mein berechtigtes Interesse, Anfragen zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Für vorvertragliche Maßnahmen auf deine Anfrage gilt Art. 6 Abs. 1 lit. b DSGVO. Ich bewahre die Korrespondenz nur so lange auf, wie es für die Anfrage oder aufgrund gesetzlicher Aufbewahrungspflichten nötig ist.
+
+Deine Rechte
+Du kannst Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und, soweit anwendbar, Datenübertragbarkeit verlangen. Einer Verarbeitung aufgrund berechtigter Interessen kannst du aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben. Schreib mir dazu an die oben genannte Adresse. Du kannst dich auch bei einer Datenschutzaufsichtsbehörde beschweren, etwa beim Bayerischen Landesamt für Datenschutzaufsicht.
