@@ -1,6 +1,6 @@
 **N3** Tools
 
-Desktop apps by Nico Friedrich for offline dictation, meeting transcripts and email. Voice is available as Private Flow. Mail is in private testing.
+Desktop apps by Nico Friedrich for offline dictation, meeting transcripts and email. Voice is available for Windows. Mail is in private testing.
 
 [**N3** Voice releases](https://github.com/DemonicPsychoII/PrivateFlow/releases/tag/v0.5.61)
 
