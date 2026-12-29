@@ -156,7 +156,7 @@ def voice(release: str, reference: str) -> dict[str, Guide]:
                                 "Press [[Ctrl + Alt + Space]] again. The text appears where you started.",
                             )
                         ),
-                        "Press [[Esc]] to discard a recording. If you switch to another window before the text is ready, it usually goes on the clipboard instead. Press [[Ctrl + V]] to paste it. If the app can’t use the clipboard, it tells you to choose **Copy text** on **Dictate**.",
+                        "Press [[Esc]] to discard a recording. If you switch to another window before the text is ready, it isn’t pasted. A message tells you where to find it. If it says the text is on the clipboard, press [[Ctrl + V]]. Otherwise open **Dictate** and choose **Copy** first.",
                         "Prefer to hold the keys while you speak? Choose **Hold to talk** under **Settings → Shortcuts**.",
                     ),
                 ),
@@ -240,10 +240,10 @@ def voice(release: str, reference: str) -> dict[str, Guide]:
                     "privacy",
                     "What leaves your PC",
                     (
-                        "Audio never does. Text leaves only if you choose one of these:",
+                        "N3 Voice never sends audio. Text can leave your PC if you turn on one of these:",
                         "An online service, for Concise or API meeting notes. The badge at the top of the window then shows **API in use**.",
-                        "A network folder under **Settings → Meeting defaults → Write notes to a folder**. N3 Voice saves the notes of each meeting there, and the badge shows **Network notes**. For a folder on your PC it shows **Notes folder**. A cloud program that syncs this folder can upload the files.",
-                        "Otherwise the badge shows **On this PC**. N3 Voice also contacts the internet to download models and check for updates.",
+                        "A notes folder, under **Settings → Meeting defaults → Write notes to a folder**. N3 Voice saves the notes of each meeting there. The badge shows **Network notes** for a network folder and **Notes folder** for a folder on your PC. A cloud program that syncs a folder on your PC can upload the notes.",
+                        "If you use both, the badge shows only **API in use**. With neither, it shows **On this PC**. N3 Voice also contacts the internet to download models and check for updates.",
                     ),
                 ),
                 Section(
@@ -255,7 +255,7 @@ def voice(release: str, reference: str) -> dict[str, Guide]:
                             (
                                 (
                                     "Nothing is pasted",
-                                    "Release [[Ctrl]] and [[Alt]] and stay in the same window. Then press [[Ctrl + V]], or choose **Copy text** on **Dictate** if the app says so. Password fields that Windows recognizes are skipped. Some apps don’t mark theirs, so don’t dictate while one is selected.",
+                                    "Release [[Ctrl]] and [[Alt]] and stay in the same window. If the message says the text is on the clipboard, press [[Ctrl + V]]. Otherwise choose **Copy** on **Dictate** first, because the clipboard can still hold something else. Password fields that Windows recognizes are skipped. Some apps don’t mark theirs, so don’t dictate while one is selected.",
                                 ),
                                 (
                                     "No sound from the microphone",
@@ -325,7 +325,7 @@ def voice(release: str, reference: str) -> dict[str, Guide]:
                                 "Drücke noch einmal [[Strg + Alt + Leertaste]]. Der Text erscheint dort, wo du angefangen hast.",
                             )
                         ),
-                        "Mit [[Esc]] verwirfst du die Aufnahme. Wechselst du das Fenster, bevor der Text fertig ist, landet er meist in der Zwischenablage. Füge ihn dann mit [[Strg + V]] ein. Ist die Zwischenablage nicht verfügbar, verweist dich die App auf **Copy text** auf der Seite **Dictate**.",
+                        "Mit [[Esc]] verwirfst du die Aufnahme. Wechselst du das Fenster, bevor der Text fertig ist, wird er nicht eingefügt. Eine Meldung sagt dir, wo du ihn findest. Liegt er laut Meldung in der Zwischenablage, drücke [[Strg + V]]. Öffne sonst **Dictate** und wähle zuerst **Copy**.",
                         "Du willst die Tasten beim Sprechen lieber gedrückt halten? Wähle **Hold to talk** unter **Settings → Shortcuts**.",
                     ),
                 ),
@@ -409,10 +409,10 @@ def voice(release: str, reference: str) -> dict[str, Guide]:
                     "privacy",
                     "Was deinen PC verlässt",
                     (
-                        "Ton nie. Text verlässt den PC nur, wenn du eines davon wählst:",
+                        "N3 Voice sendet nie Ton. Text kann deinen PC verlassen, wenn du eines davon einschaltest:",
                         "Einen Onlinedienst für Concise oder Besprechungsnotizen per API. Die Anzeige oben im Fenster zeigt dann **API in use**.",
-                        "Einen Netzwerkordner unter **Settings → Meeting defaults → Write notes to a folder**. N3 Voice speichert dort die Notizen jeder Besprechung, und die Anzeige zeigt **Network notes**. Bei einem Ordner auf deinem PC steht dort **Notes folder**. Ein Cloudprogramm, das diesen Ordner synchronisiert, kann die Dateien hochladen.",
-                        "Sonst zeigt die Anzeige **On this PC**. Außerdem lädt N3 Voice Modelle aus dem Internet und sucht nach Updates.",
+                        "Einen Notizordner unter **Settings → Meeting defaults → Write notes to a folder**. N3 Voice speichert dort die Notizen jeder Besprechung. Die Anzeige zeigt **Network notes** bei einem Netzwerkordner und **Notes folder** bei einem Ordner auf deinem PC. Ein Cloudprogramm, das einen Ordner auf deinem PC synchronisiert, kann die Notizen hochladen.",
+                        "Nutzt du beides, zeigt die Anzeige nur **API in use**. Nutzt du nichts davon, zeigt sie **On this PC**. Außerdem lädt N3 Voice Modelle aus dem Internet und sucht nach Updates.",
                     ),
                 ),
                 Section(
@@ -424,7 +424,7 @@ def voice(release: str, reference: str) -> dict[str, Guide]:
                             (
                                 (
                                     "Es wird nichts eingefügt",
-                                    "Lass [[Strg]] und [[Alt]] los und bleib im selben Fenster. Drücke dann [[Strg + V]] oder wähle **Copy text** auf der Seite **Dictate**, wenn die App darauf hinweist. Passwortfelder, die Windows erkennt, werden übersprungen. Manche Apps kennzeichnen ihre nicht. Diktiere deshalb nicht, solange ein solches Feld ausgewählt ist.",
+                                    "Lass [[Strg]] und [[Alt]] los und bleib im selben Fenster. Liegt der Text laut Meldung in der Zwischenablage, drücke [[Strg + V]]. Wähle sonst zuerst **Copy** auf der Seite **Dictate**, denn die Zwischenablage kann noch etwas anderes enthalten. Passwortfelder, die Windows erkennt, werden übersprungen. Manche Apps kennzeichnen ihre nicht. Diktiere deshalb nicht, solange ein solches Feld ausgewählt ist.",
                                 ),
                                 (
                                     "Kein Ton vom Mikrofon",

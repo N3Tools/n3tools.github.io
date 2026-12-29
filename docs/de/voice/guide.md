@@ -36,7 +36,7 @@ Du brauchst Windows 10 oder 11 auf x64 und etwa 0,4 GB Speicherplatz. Mit einer 
 2. Drücke **Strg + Alt + Leertaste** und sprich.
 3. Drücke noch einmal **Strg + Alt + Leertaste**. Der Text erscheint dort, wo du angefangen hast.
 
-Mit **Esc** verwirfst du die Aufnahme. Wechselst du das Fenster, bevor der Text fertig ist, landet er meist in der Zwischenablage. Füge ihn dann mit **Strg + V** ein. Ist die Zwischenablage nicht verfügbar, verweist dich die App auf **Copy text** auf der Seite **Dictate**.
+Mit **Esc** verwirfst du die Aufnahme. Wechselst du das Fenster, bevor der Text fertig ist, wird er nicht eingefügt. Eine Meldung sagt dir, wo du ihn findest. Liegt er laut Meldung in der Zwischenablage, drücke **Strg + V**. Öffne sonst **Dictate** und wähle zuerst **Copy**.
 
 Du willst die Tasten beim Sprechen lieber gedrückt halten? Wähle **Hold to talk** unter **Settings → Shortcuts**.
 
@@ -80,19 +80,19 @@ Du hast schon eine Aufnahme? Wähle **Import recording** für WAV, MP3, M4A, MP4
 
 ## Was deinen PC verlässt
 
-Ton nie. Text verlässt den PC nur, wenn du eines davon wählst:
+N3 Voice sendet nie Ton. Text kann deinen PC verlassen, wenn du eines davon einschaltest:
 
 Einen Onlinedienst für Concise oder Besprechungsnotizen per API. Die Anzeige oben im Fenster zeigt dann **API in use**.
 
-Einen Netzwerkordner unter **Settings → Meeting defaults → Write notes to a folder**. N3 Voice speichert dort die Notizen jeder Besprechung, und die Anzeige zeigt **Network notes**. Bei einem Ordner auf deinem PC steht dort **Notes folder**. Ein Cloudprogramm, das diesen Ordner synchronisiert, kann die Dateien hochladen.
+Einen Notizordner unter **Settings → Meeting defaults → Write notes to a folder**. N3 Voice speichert dort die Notizen jeder Besprechung. Die Anzeige zeigt **Network notes** bei einem Netzwerkordner und **Notes folder** bei einem Ordner auf deinem PC. Ein Cloudprogramm, das einen Ordner auf deinem PC synchronisiert, kann die Notizen hochladen.
 
-Sonst zeigt die Anzeige **On this PC**. Außerdem lädt N3 Voice Modelle aus dem Internet und sucht nach Updates.
+Nutzt du beides, zeigt die Anzeige nur **API in use**. Nutzt du nichts davon, zeigt sie **On this PC**. Außerdem lädt N3 Voice Modelle aus dem Internet und sucht nach Updates.
 
 ## Probleme lösen
 
 | Was du siehst | Was hilft |
 | --- | --- |
-| Es wird nichts eingefügt | Lass **Strg** und **Alt** los und bleib im selben Fenster. Drücke dann **Strg + V** oder wähle **Copy text** auf der Seite **Dictate**, wenn die App darauf hinweist. Passwortfelder, die Windows erkennt, werden übersprungen. Manche Apps kennzeichnen ihre nicht. Diktiere deshalb nicht, solange ein solches Feld ausgewählt ist. |
+| Es wird nichts eingefügt | Lass **Strg** und **Alt** los und bleib im selben Fenster. Liegt der Text laut Meldung in der Zwischenablage, drücke **Strg + V**. Wähle sonst zuerst **Copy** auf der Seite **Dictate**, denn die Zwischenablage kann noch etwas anderes enthalten. Passwortfelder, die Windows erkennt, werden übersprungen. Manche Apps kennzeichnen ihre nicht. Diktiere deshalb nicht, solange ein solches Feld ausgewählt ist. |
 | Kein Ton vom Mikrofon | Wähle dein Mikrofon unter **Settings → Microphone and speakers** und prüfe, ob es stummgeschaltet ist. |
 | Die Visual C++-Laufzeit fehlt | Installiere sie [von Microsoft](https://aka.ms/vs/17/release/vc_redist.x64.exe) und starte die Installation erneut. |
 | Windows blockiert die App | Die App hat noch keine Herausgebersignatur für Windows. Smart App Control kann sie deshalb blockieren. Die blockierte Datei steht in der Ereignisanzeige unter **CodeIntegrity**. |

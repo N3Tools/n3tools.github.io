@@ -36,7 +36,7 @@ You need Windows 10 or 11 on x64 and about 0.4 GB of disk space, or about 6 GB w
 2. Press **Ctrl + Alt + Space** and speak.
 3. Press **Ctrl + Alt + Space** again. The text appears where you started.
 
-Press **Esc** to discard a recording. If you switch to another window before the text is ready, it usually goes on the clipboard instead. Press **Ctrl + V** to paste it. If the app can’t use the clipboard, it tells you to choose **Copy text** on **Dictate**.
+Press **Esc** to discard a recording. If you switch to another window before the text is ready, it isn’t pasted. A message tells you where to find it. If it says the text is on the clipboard, press **Ctrl + V**. Otherwise open **Dictate** and choose **Copy** first.
 
 Prefer to hold the keys while you speak? Choose **Hold to talk** under **Settings → Shortcuts**.
 
@@ -80,19 +80,19 @@ Already have a recording? Choose **Import recording** for WAV, MP3, M4A, MP4, WM
 
 ## What leaves your PC
 
-Audio never does. Text leaves only if you choose one of these:
+N3 Voice never sends audio. Text can leave your PC if you turn on one of these:
 
 An online service, for Concise or API meeting notes. The badge at the top of the window then shows **API in use**.
 
-A network folder under **Settings → Meeting defaults → Write notes to a folder**. N3 Voice saves the notes of each meeting there, and the badge shows **Network notes**. For a folder on your PC it shows **Notes folder**. A cloud program that syncs this folder can upload the files.
+A notes folder, under **Settings → Meeting defaults → Write notes to a folder**. N3 Voice saves the notes of each meeting there. The badge shows **Network notes** for a network folder and **Notes folder** for a folder on your PC. A cloud program that syncs a folder on your PC can upload the notes.
 
-Otherwise the badge shows **On this PC**. N3 Voice also contacts the internet to download models and check for updates.
+If you use both, the badge shows only **API in use**. With neither, it shows **On this PC**. N3 Voice also contacts the internet to download models and check for updates.
 
 ## Fix a problem
 
 | What you see | What helps |
 | --- | --- |
-| Nothing is pasted | Release **Ctrl** and **Alt** and stay in the same window. Then press **Ctrl + V**, or choose **Copy text** on **Dictate** if the app says so. Password fields that Windows recognizes are skipped. Some apps don’t mark theirs, so don’t dictate while one is selected. |
+| Nothing is pasted | Release **Ctrl** and **Alt** and stay in the same window. If the message says the text is on the clipboard, press **Ctrl + V**. Otherwise choose **Copy** on **Dictate** first, because the clipboard can still hold something else. Password fields that Windows recognizes are skipped. Some apps don’t mark theirs, so don’t dictate while one is selected. |
 | No sound from the microphone | Choose your microphone under **Settings → Microphone and speakers** and check that it isn’t muted. |
 | Setup says the Visual C++ runtime is missing | Install it [from Microsoft](https://aka.ms/vs/17/release/vc_redist.x64.exe), then run setup again. |
 | Windows blocks the app | The app has no Windows publisher signature yet, so Smart App Control can block it. Windows records the blocked file in Event Viewer under **CodeIntegrity**. |
