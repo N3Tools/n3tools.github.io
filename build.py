@@ -11,16 +11,20 @@ from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 
+import guides
+
 ROOT = Path(__file__).resolve().parent
 GITHUB_PROFILE = "https://github.com/DemonicPsychoII"
 ORGANIZATION = "https://github.com/N3Tools"
 HOST_PRIVACY = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
-REPOSITORY = GITHUB_PROFILE + "/PrivateFlow"
+# Releases still ship from the repository of the former name, Private Flow.
+RELEASE_REPOSITORY = GITHUB_PROFILE + "/PrivateFlow"
+VOICE_REPOSITORY = ORGANIZATION + "/N3Voice"
 CREATOR_NAME = "Nico Friedrich"
 CREATOR_LINKEDIN = "https://www.linkedin.com/in/nico-friedrich-02145133b/"
-RELEASE = REPOSITORY + "/releases/tag/v0.5.61"
-INSTALL = REPOSITORY + "/tree/v0.5.61#install"
-GUIDE = REPOSITORY + "/blob/v0.5.61/docs/GUIDE.md"
+VERSION = "v0.5.61"
+RELEASE = f"{RELEASE_REPOSITORY}/releases/tag/{VERSION}"
+GUIDES = {"voice": guides.voice(RELEASE, f"{RELEASE_REPOSITORY}/blob/{VERSION}/docs/GUIDE.md")}
 LANGUAGES = ("en", "de")
 
 
@@ -38,7 +42,7 @@ VOICE = {
     "en": Product(
         "Voice",
         "Offline dictation and meeting transcription for Windows",
-        "Dictate into your apps or turn a meeting into a searchable transcript. Speech recognition runs on your PC. The Windows download is still called Private Flow.",
+        "Dictate into your apps or turn a meeting into a searchable transcript. Speech recognition runs on your PC.",
         "Windows 10 & 11 · x64 · MIT",
         (
             (
@@ -46,8 +50,8 @@ VOICE = {
                 "Record with everyone’s permission or import a recording. Search the transcript, jump to a timestamp and export text, subtitles or Markdown.",
             ),
             (
-                "Install and dictate",
-                "Download PrivateFlow-win-x64.zip and check the archive against the signed checksums as described in the installation guide. Extract it and run Install Private Flow.cmd. You may need the Microsoft Visual C++ x64 runtime. Setup downloads the models. After that, press Ctrl + Alt + Space to start and stop dictating in English, German or Spanish. A CPU is enough.",
+                "Dictate into any app",
+                "Press Ctrl + Alt + Space, speak and press it again. The text appears where you started. Dictate in English, German or Spanish. You don’t need a graphics card.",
             ),
             (
                 "What stays on my PC?",
@@ -55,15 +59,15 @@ VOICE = {
             ),
         ),
         (
-            ("Download Private Flow", RELEASE),
-            ("Install & verify", INSTALL),
-            ("Guide", GUIDE),
+            ("Download for Windows", RELEASE),
+            ("Install", "guide/#install"),
+            ("Guide", "guide/"),
         ),
     ),
     "de": Product(
         "Voice",
         "Offline diktieren und Besprechungen unter Windows transkribieren",
-        "Diktiere direkt in deine Apps oder durchsuche später die Mitschrift einer Besprechung. Die Spracherkennung läuft auf deinem PC. Der Windows-Download heißt noch Private Flow.",
+        "Diktiere direkt in deine Apps oder durchsuche später die Mitschrift einer Besprechung. Die Spracherkennung läuft auf deinem PC.",
         "Windows 10 & 11 · x64 · MIT",
         (
             (
@@ -71,8 +75,8 @@ VOICE = {
                 "Nimm mit Einwilligung aller Beteiligten auf oder importiere eine Aufnahme. Durchsuche das Transkript, springe zu einer Zeitmarke und exportiere Text, Untertitel oder Markdown.",
             ),
             (
-                "Installieren und diktieren",
-                "Lade PrivateFlow-win-x64.zip herunter und prüfe das Archiv wie in der Installationsanleitung beschrieben anhand der signierten Prüfsummen. Entpacke es und starte Install Private Flow.cmd. Eventuell brauchst du die Microsoft Visual C++-Laufzeitbibliothek für x64. Die Installation lädt die Modelle herunter. Danach startest und stoppst du das Diktat auf Deutsch, Englisch oder Spanisch mit Strg + Alt + Leertaste. Die CPU reicht aus.",
+                "In jede App diktieren",
+                "Drücke Strg + Alt + Leertaste, sprich und drücke die Tasten noch einmal. Der Text erscheint dort, wo du angefangen hast. Du kannst auf Deutsch, Englisch oder Spanisch diktieren. Eine Grafikkarte brauchst du nicht.",
             ),
             (
                 "Was bleibt auf meinem PC?",
@@ -80,9 +84,9 @@ VOICE = {
             ),
         ),
         (
-            ("Private Flow herunterladen", RELEASE),
-            ("Archiv prüfen", INSTALL),
-            ("Anleitung", GUIDE),
+            ("Für Windows herunterladen", RELEASE),
+            ("Installieren", "guide/#install"),
+            ("Anleitung", "guide/"),
         ),
     ),
 }
@@ -149,8 +153,8 @@ MAIL = {
 PRODUCTS = {"voice": VOICE, "mail": MAIL}
 SLOGANS = {"en": ("Got Annoyed.", "Built It."), "de": ("Genervt.", "Also bau ich’s.")}
 SITE_DESCRIPTION = {
-    "en": "Desktop apps by Nico Friedrich for offline dictation, meeting transcripts and email. Voice is available as Private Flow. Mail is in private testing.",
-    "de": "Desktop-Programme von Nico Friedrich für Offline-Diktate, Besprechungen und E-Mails. Voice ist als Private Flow verfügbar. Mail wird intern getestet.",
+    "en": "Desktop apps by Nico Friedrich for offline dictation, meeting transcripts and email. Voice is available for Windows. Mail is in private testing.",
+    "de": "Desktop-Programme von Nico Friedrich für Offline-Diktate, Besprechungen und E-Mails. Voice gibt es für Windows. Mail wird intern getestet.",
 }
 DIRECTORY = {
     "en": {
@@ -235,6 +239,16 @@ def creator_credit(language: str) -> str:
     return f'<div class="byline">{prefix} {escape(CREATOR_NAME)}{profile}</div>'
 
 
+def product_link(label: str, url: str, published: bool) -> str:
+    if url.startswith("https://"):
+        return f'<a href="{escape(url)}">{escape(label)} <span aria-hidden="true">↗</span></a>'
+    if not published:
+        # A preview opened from disk has no directory index.
+        path, separator, anchor = url.partition("#")
+        url = path + "index.html" + separator + anchor
+    return f'<a href="{escape(url)}">{escape(label)}</a>'
+
+
 def screenshot(key: str, index: int, prefix: str, german: bool) -> str:
     name, english, deutsch = CAPTIONS[key][index]
     label = deutsch if german else english
@@ -296,8 +310,9 @@ def write_page(
 
     locale_name = "English" if german else "Deutsch"
     switch = f'<a class="lang" lang="{other}" hreflang="{other}" aria-label="{locale_name}" href="{link(other, key)}">{other.upper()}</a>'
-    github = REPOSITORY if key == "voice" else ORGANIZATION
-    footer = f'''<footer><a href="{github}" title="{"Private Flow" if key == "voice" else "N3 Tools"}">GitHub <span aria-hidden="true">↗</span></a>
+    product_key = key.split("/")[0]
+    github = VOICE_REPOSITORY if product_key == "voice" else ORGANIZATION
+    footer = f'''<footer><a href="{github}" title="{"N3 Voice" if product_key == "voice" else "N3 Tools"}">GitHub <span aria-hidden="true">↗</span></a>
 <a href="{link(language, "legal")}">{NOTICES["legal"][german]}</a>
 <a href="{link(language, "privacy")}">{NOTICES["privacy"][german]}</a>{switch if not key else ""}</footer>'''
     header = ""
@@ -305,7 +320,7 @@ def write_page(
         siblings = "".join(
             f'<a href="{link(language, item)}">{wordmark(item.title())}</a>'
             for item in PRODUCTS
-            if item != key
+            if item != product_key
         )
         header = f'''<header class="topline"><a class="home" href="{link(language)}">{icon("tools", 30)}{wordmark("Tools")}</a>
 <nav>{siblings}{switch}</nav></header>'''
@@ -335,23 +350,22 @@ def write_page(
                 {
                     "operatingSystem": "Windows 10, Windows 11",
                     "downloadUrl": RELEASE,
-                    "sameAs": REPOSITORY,
+                    "sameAs": VOICE_REPOSITORY,
                     "alternateName": "Private Flow",
-                    "license": REPOSITORY + "/blob/v0.5.61/LICENSE",
+                    "license": f"{RELEASE_REPOSITORY}/blob/{VERSION}/LICENSE",
                 }
             )
         if origin:
             schema["screenshot"] = [
                 f"{origin}/{key}-{capture[0]}.png" for capture in CAPTIONS[key]
             ]
-        links = "".join(
-            f'<a href="{escape(url)}">{escape(label)} <span aria-hidden="true">↗</span></a>'
-            for label, url in product.links
-        )
+        links = "".join(product_link(label, url, bool(origin)) for label, url in product.links)
         actions = f'<div class="links">{links}</div>' if links else ""
         sections = []
         markdown = [f"**N3** {product.name} — {product.category}", product.status, description]
-        markdown.extend(f"[{label}]({url})" for label, url in product.links)
+        markdown.extend(
+            f"[{label}]({url})" for label, url in product.links if url.startswith("https://")
+        )
         for index, (question, text) in enumerate(product.sections):
             extra = screenshot(key, 1, prefix, german) if index == 0 else ""
             opened = " open" if index == 0 else ""
@@ -359,11 +373,22 @@ def write_page(
                 f"<details{opened}><summary>{escape(question)}</summary><p>{escape(text)}</p>{extra}</details>"
             )
             markdown.append(f"## {question}\n\n{text}")
+        if key in GUIDES:
+            markdown.append(guides.render_markdown(GUIDES[key][language]))
         (target / "guide.md").write_text("\n\n".join(markdown) + "\n", encoding="utf-8")
         content = f"""<article><div class="heading">{icon(key, 50)}<div><h1>{wordmark(product.name)}</h1>
 <p class="status">{escape(product.status)}</p></div></div>
 <p class="lead">{escape(description)}</p>{actions}
 {screenshot(key, 0, prefix, german)}{"".join(sections)}</article>"""
+    elif key.endswith("/guide"):
+        guide = GUIDES[product_key][language]
+        product = PRODUCTS[product_key][language]
+        title = f"{guide.title} · N3 {product.name}"
+        description = guide.description
+        schema.update({"@type": "TechArticle", "name": title})
+        content = f"""<article class="guide"><div class="heading">{icon(product_key, 50)}<div><h1>{wordmark(product.name)} {guide.title}</h1>
+<p class="status"><a href="{link(language, product_key)}">{"Zur Übersicht" if german else "Overview"}</a></p></div></div>
+<p class="lead">{escape(guide.description)}</p>{guides.render_html(guide)}</article>"""
     elif key in NOTICES:
         heading = NOTICES[key][german]
         title = f"{heading} · N3 Tools"
@@ -403,7 +428,7 @@ def write_page(
         metadata += f'<link rel="alternate" hreflang="x-default" href="{origin}/{directory("en", key)}">'
     if key in PRODUCTS:
         metadata += '<link rel="alternate" type="text/markdown" href="guide.md">'
-    app_icon = key if key in PRODUCTS else "tools"
+    app_icon = product_key if product_key in PRODUCTS else "tools"
     page = f'''<!doctype html>
 <html lang="{language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(description)}">{metadata}
@@ -446,7 +471,7 @@ def build(origin: str, notices: Path | None = None) -> None:
         stage = Path(folder) / "new"
         stage.mkdir()
         for language in LANGUAGES:
-            for key in ("", *PRODUCTS, *NOTICES):
+            for key in ("", *PRODUCTS, *(f"{name}/guide" for name in GUIDES), *NOTICES):
                 write_page(stage, origin, language, key, copy[language])
                 path = directory(language, key)
                 urls.append(origin + "/" + path)
