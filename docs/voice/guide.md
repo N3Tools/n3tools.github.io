@@ -23,12 +23,12 @@ Audio stays on your computer. You can also keep text local. If you choose a remo
 You need Windows 10 or 11 on x64 and about 0.4 GB of disk space, or about 6 GB with an NVIDIA graphics card, which gets larger and faster models.
 
 1. Download `PrivateFlow-win-x64.zip` from the [release page](https://github.com/DemonicPsychoII/PrivateFlow/releases/tag/v0.5.61).
-2. Optional but recommended: in PowerShell, run `Get-FileHash .\PrivateFlow-win-x64.zip` and compare the result with `SHA256SUMS` on the release page.
+2. Optional but recommended: in PowerShell, run `Get-FileHash .\PrivateFlow-win-x64.zip` and compare the result with `SHA256SUMS` on the release page. To confirm that this list is genuine, [check its signature](https://github.com/DemonicPsychoII/PrivateFlow/tree/v0.5.61#code-signing-policy) too.
 3. Extract the ZIP and open the folder.
 4. Double-click **Install Private Flow.cmd**. Setup downloads the speech models and checks them.
-5. In the welcome message, choose **Run check** to test speech recognition with a generated voice.
+5. Close the welcome message with **OK**. To test speech recognition with a generated voice, open **Settings → Speech recognition** and choose **Run check**.
 
-> N3 Voice was called Private Flow. This release still uses the old name for the download, the installer and the Start menu entry.
+> N3 Voice was called Private Flow. This release still uses the old name for the download, the installer and the Start menu entry. The interface is in English.
 
 ## Dictate your first text
 
@@ -36,7 +36,7 @@ You need Windows 10 or 11 on x64 and about 0.4 GB of disk space, or about 6 GB w
 2. Press **Ctrl + Alt + Space** and speak.
 3. Press **Ctrl + Alt + Space** again. The text appears where you started.
 
-Press **Esc** to discard a recording. If you switch to another window before the text is ready, it goes on the clipboard instead. Press **Ctrl + V** to paste it.
+Press **Esc** to discard a recording. If you switch to another window before the text is ready, it usually goes on the clipboard instead. Press **Ctrl + V** to paste it. If the app can’t use the clipboard, it tells you to choose **Copy text** on **Dictate**.
 
 Prefer to hold the keys while you speak? Choose **Hold to talk** under **Settings → Shortcuts**.
 
@@ -80,13 +80,19 @@ Already have a recording? Choose **Import recording** for WAV, MP3, M4A, MP4, WM
 
 ## What leaves your PC
 
-Audio never does. The badge at the top of the window shows **On this PC** or **API in use**. Text leaves only if you set up an online service and choose Concise or API meeting notes. N3 Voice also contacts the internet to download models and check for updates.
+Audio never does. Text leaves only if you choose one of these:
+
+An online service, for Concise or API meeting notes. The badge at the top of the window then shows **API in use**.
+
+A network folder under **Settings → Meeting defaults → Write notes to a folder**. N3 Voice saves the notes of each meeting there, and the badge shows **Network notes**. For a folder on your PC it shows **Notes folder**. A cloud program that syncs this folder can upload the files.
+
+Otherwise the badge shows **On this PC**. N3 Voice also contacts the internet to download models and check for updates.
 
 ## Fix a problem
 
 | What you see | What helps |
 | --- | --- |
-| Nothing is pasted | Release **Ctrl** and **Alt** and stay in the same window. The text is on the clipboard. Password fields are always skipped. |
+| Nothing is pasted | Release **Ctrl** and **Alt** and stay in the same window. Then press **Ctrl + V**, or choose **Copy text** on **Dictate** if the app says so. Password fields that Windows recognizes are skipped. Some apps don’t mark theirs, so don’t dictate while one is selected. |
 | No sound from the microphone | Choose your microphone under **Settings → Microphone and speakers** and check that it isn’t muted. |
 | Setup says the Visual C++ runtime is missing | Install it [from Microsoft](https://aka.ms/vs/17/release/vc_redist.x64.exe), then run setup again. |
 | Windows blocks the app | The app has no Windows publisher signature yet, so Smart App Control can block it. Windows records the blocked file in Event Viewer under **CodeIntegrity**. |
@@ -96,7 +102,9 @@ Audio never does. The badge at the top of the window shows **On this PC** or **A
 
 N3 Voice offers new versions itself. You can also check under **Settings → About and updates**.
 
-To uninstall, first export the meetings you want to keep. Then run this in PowerShell. It lists what it will delete and asks first.
+Uninstalling permanently deletes your meetings, voice memos, WAV recordings and saved test clips, along with anything else in `%LOCALAPPDATA%\PrivateFlow`. First export the meetings and copy the memos and files you want to keep. The test clips are in `%USERPROFILE%\PrivateFlowEvaluation\dictation-clips`.
+
+Then run this in PowerShell. It lists what it will delete and asks first.
 
 `powershell -NoProfile -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\Programs\PrivateFlow\scripts\uninstall.ps1"`
 

@@ -134,14 +134,14 @@ def voice(release: str, reference: str) -> dict[str, Guide]:
                         Steps(
                             (
                                 f"Download `PrivateFlow-win-x64.zip` from the [release page]({release}).",
-                                "Optional but recommended: in PowerShell, run `Get-FileHash .\\PrivateFlow-win-x64.zip` and compare the result with `SHA256SUMS` on the release page.",
+                                "Optional but recommended: in PowerShell, run `Get-FileHash .\\PrivateFlow-win-x64.zip` and compare the result with `SHA256SUMS` on the release page. To confirm that this list is genuine, [check its signature](https://github.com/DemonicPsychoII/PrivateFlow/tree/v0.5.61#code-signing-policy) too.",
                                 "Extract the ZIP and open the folder.",
                                 "Double-click **Install Private Flow.cmd**. Setup downloads the speech models and checks them.",
-                                "In the welcome message, choose **Run check** to test speech recognition with a generated voice.",
+                                "Close the welcome message with **OK**. To test speech recognition with a generated voice, open **Settings → Speech recognition** and choose **Run check**.",
                             )
                         ),
                         Note(
-                            "N3 Voice was called Private Flow. This release still uses the old name for the download, the installer and the Start menu entry."
+                            "N3 Voice was called Private Flow. This release still uses the old name for the download, the installer and the Start menu entry. The interface is in English."
                         ),
                     ),
                 ),
@@ -156,7 +156,7 @@ def voice(release: str, reference: str) -> dict[str, Guide]:
                                 "Press [[Ctrl + Alt + Space]] again. The text appears where you started.",
                             )
                         ),
-                        "Press [[Esc]] to discard a recording. If you switch to another window before the text is ready, it goes on the clipboard instead. Press [[Ctrl + V]] to paste it.",
+                        "Press [[Esc]] to discard a recording. If you switch to another window before the text is ready, it usually goes on the clipboard instead. Press [[Ctrl + V]] to paste it. If the app can’t use the clipboard, it tells you to choose **Copy text** on **Dictate**.",
                         "Prefer to hold the keys while you speak? Choose **Hold to talk** under **Settings → Shortcuts**.",
                     ),
                 ),
@@ -240,7 +240,10 @@ def voice(release: str, reference: str) -> dict[str, Guide]:
                     "privacy",
                     "What leaves your PC",
                     (
-                        "Audio never does. The badge at the top of the window shows **On this PC** or **API in use**. Text leaves only if you set up an online service and choose Concise or API meeting notes. N3 Voice also contacts the internet to download models and check for updates.",
+                        "Audio never does. Text leaves only if you choose one of these:",
+                        "An online service, for Concise or API meeting notes. The badge at the top of the window then shows **API in use**.",
+                        "A network folder under **Settings → Meeting defaults → Write notes to a folder**. N3 Voice saves the notes of each meeting there, and the badge shows **Network notes**. For a folder on your PC it shows **Notes folder**. A cloud program that syncs this folder can upload the files.",
+                        "Otherwise the badge shows **On this PC**. N3 Voice also contacts the internet to download models and check for updates.",
                     ),
                 ),
                 Section(
@@ -252,7 +255,7 @@ def voice(release: str, reference: str) -> dict[str, Guide]:
                             (
                                 (
                                     "Nothing is pasted",
-                                    "Release [[Ctrl]] and [[Alt]] and stay in the same window. The text is on the clipboard. Password fields are always skipped.",
+                                    "Release [[Ctrl]] and [[Alt]] and stay in the same window. Then press [[Ctrl + V]], or choose **Copy text** on **Dictate** if the app says so. Password fields that Windows recognizes are skipped. Some apps don’t mark theirs, so don’t dictate while one is selected.",
                                 ),
                                 (
                                     "No sound from the microphone",
@@ -279,7 +282,8 @@ def voice(release: str, reference: str) -> dict[str, Guide]:
                     "Update or uninstall",
                     (
                         "N3 Voice offers new versions itself. You can also check under **Settings → About and updates**.",
-                        "To uninstall, first export the meetings you want to keep. Then run this in PowerShell. It lists what it will delete and asks first.",
+                        "Uninstalling permanently deletes your meetings, voice memos, WAV recordings and saved test clips, along with anything else in `%LOCALAPPDATA%\\PrivateFlow`. First export the meetings and copy the memos and files you want to keep. The test clips are in `%USERPROFILE%\\PrivateFlowEvaluation\\dictation-clips`.",
+                        "Then run this in PowerShell. It lists what it will delete and asks first.",
                         '`powershell -NoProfile -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\\Programs\\PrivateFlow\\scripts\\uninstall.ps1"`',
                         f"Looking for one specific setting? The [full reference]({reference}) covers them all.",
                     ),
@@ -299,10 +303,10 @@ def voice(release: str, reference: str) -> dict[str, Guide]:
                         Steps(
                             (
                                 f"Lade `PrivateFlow-win-x64.zip` von der [Release-Seite]({release}) herunter.",
-                                "Optional, aber empfohlen: Führe in PowerShell `Get-FileHash .\\PrivateFlow-win-x64.zip` aus und vergleiche das Ergebnis mit `SHA256SUMS` auf der Release-Seite.",
+                                "Optional, aber empfohlen: Führe in PowerShell `Get-FileHash .\\PrivateFlow-win-x64.zip` aus und vergleiche das Ergebnis mit `SHA256SUMS` auf der Release-Seite. Ob diese Liste echt ist, zeigt dir [ihre Signatur](https://github.com/DemonicPsychoII/PrivateFlow/tree/v0.5.61#code-signing-policy).",
                                 "Entpacke das ZIP und öffne den Ordner.",
                                 "Doppelklicke auf **Install Private Flow.cmd**. Die Installation lädt die Sprachmodelle herunter und prüft sie.",
-                                "Wähle in der Begrüßung **Run check**, um die Spracherkennung mit einer künstlichen Stimme zu testen.",
+                                "Schließe die Begrüßung mit **OK**. Um die Spracherkennung mit einer künstlichen Stimme zu testen, öffne **Settings → Speech recognition** und wähle **Run check**.",
                             )
                         ),
                         Note(
@@ -321,7 +325,7 @@ def voice(release: str, reference: str) -> dict[str, Guide]:
                                 "Drücke noch einmal [[Strg + Alt + Leertaste]]. Der Text erscheint dort, wo du angefangen hast.",
                             )
                         ),
-                        "Mit [[Esc]] verwirfst du die Aufnahme. Wechselst du das Fenster, bevor der Text fertig ist, landet er in der Zwischenablage. Füge ihn dann mit [[Strg + V]] ein.",
+                        "Mit [[Esc]] verwirfst du die Aufnahme. Wechselst du das Fenster, bevor der Text fertig ist, landet er meist in der Zwischenablage. Füge ihn dann mit [[Strg + V]] ein. Ist die Zwischenablage nicht verfügbar, verweist dich die App auf **Copy text** auf der Seite **Dictate**.",
                         "Du willst die Tasten beim Sprechen lieber gedrückt halten? Wähle **Hold to talk** unter **Settings → Shortcuts**.",
                     ),
                 ),
@@ -405,7 +409,10 @@ def voice(release: str, reference: str) -> dict[str, Guide]:
                     "privacy",
                     "Was deinen PC verlässt",
                     (
-                        "Ton nie. Die Anzeige oben im Fenster zeigt **On this PC** oder **API in use**. Text verlässt den PC nur, wenn du einen Onlinedienst einrichtest und Concise oder Besprechungsnotizen per API wählst. Außerdem lädt N3 Voice Modelle aus dem Internet und sucht nach Updates.",
+                        "Ton nie. Text verlässt den PC nur, wenn du eines davon wählst:",
+                        "Einen Onlinedienst für Concise oder Besprechungsnotizen per API. Die Anzeige oben im Fenster zeigt dann **API in use**.",
+                        "Einen Netzwerkordner unter **Settings → Meeting defaults → Write notes to a folder**. N3 Voice speichert dort die Notizen jeder Besprechung, und die Anzeige zeigt **Network notes**. Bei einem Ordner auf deinem PC steht dort **Notes folder**. Ein Cloudprogramm, das diesen Ordner synchronisiert, kann die Dateien hochladen.",
+                        "Sonst zeigt die Anzeige **On this PC**. Außerdem lädt N3 Voice Modelle aus dem Internet und sucht nach Updates.",
                     ),
                 ),
                 Section(
@@ -417,7 +424,7 @@ def voice(release: str, reference: str) -> dict[str, Guide]:
                             (
                                 (
                                     "Es wird nichts eingefügt",
-                                    "Lass [[Strg]] und [[Alt]] los und bleib im selben Fenster. Der Text liegt in der Zwischenablage. Passwortfelder werden immer übersprungen.",
+                                    "Lass [[Strg]] und [[Alt]] los und bleib im selben Fenster. Drücke dann [[Strg + V]] oder wähle **Copy text** auf der Seite **Dictate**, wenn die App darauf hinweist. Passwortfelder, die Windows erkennt, werden übersprungen. Manche Apps kennzeichnen ihre nicht. Diktiere deshalb nicht, solange ein solches Feld ausgewählt ist.",
                                 ),
                                 (
                                     "Kein Ton vom Mikrofon",
@@ -444,7 +451,8 @@ def voice(release: str, reference: str) -> dict[str, Guide]:
                     "Aktualisieren oder deinstallieren",
                     (
                         "N3 Voice bietet neue Versionen selbst an. Du kannst auch unter **Settings → About and updates** nachsehen.",
-                        "Exportiere vor dem Deinstallieren die Besprechungen, die du behalten willst. Führe dann diesen Befehl in PowerShell aus. Er listet auf, was gelöscht wird, und fragt vorher nach.",
+                        "Beim Deinstallieren werden deine Besprechungen, Sprachmemos, WAV-Aufnahmen und gespeicherten Testclips endgültig gelöscht, ebenso alles andere in `%LOCALAPPDATA%\\PrivateFlow`. Exportiere vorher die Besprechungen und kopiere die Memos und Dateien, die du behalten willst. Die Testclips liegen in `%USERPROFILE%\\PrivateFlowEvaluation\\dictation-clips`.",
+                        "Führe dann diesen Befehl in PowerShell aus. Er listet auf, was gelöscht wird, und fragt vorher nach.",
                         '`powershell -NoProfile -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\\Programs\\PrivateFlow\\scripts\\uninstall.ps1"`',
                         f"Du suchst eine bestimmte Einstellung? Die [vollständige Referenz]({reference}) auf Englisch beschreibt alle.",
                     ),

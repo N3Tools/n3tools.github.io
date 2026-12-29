@@ -23,10 +23,10 @@ Der Ton bleibt auf deinem Computer. Texte kannst du ebenfalls lokal verarbeiten.
 Du brauchst Windows 10 oder 11 auf x64 und etwa 0,4 GB Speicherplatz. Mit einer NVIDIA-Grafikkarte sind es etwa 6 GB, dafür bekommst du größere und schnellere Modelle.
 
 1. Lade `PrivateFlow-win-x64.zip` von der [Release-Seite](https://github.com/DemonicPsychoII/PrivateFlow/releases/tag/v0.5.61) herunter.
-2. Optional, aber empfohlen: Führe in PowerShell `Get-FileHash .\PrivateFlow-win-x64.zip` aus und vergleiche das Ergebnis mit `SHA256SUMS` auf der Release-Seite.
+2. Optional, aber empfohlen: Führe in PowerShell `Get-FileHash .\PrivateFlow-win-x64.zip` aus und vergleiche das Ergebnis mit `SHA256SUMS` auf der Release-Seite. Ob diese Liste echt ist, zeigt dir [ihre Signatur](https://github.com/DemonicPsychoII/PrivateFlow/tree/v0.5.61#code-signing-policy).
 3. Entpacke das ZIP und öffne den Ordner.
 4. Doppelklicke auf **Install Private Flow.cmd**. Die Installation lädt die Sprachmodelle herunter und prüft sie.
-5. Wähle in der Begrüßung **Run check**, um die Spracherkennung mit einer künstlichen Stimme zu testen.
+5. Schließe die Begrüßung mit **OK**. Um die Spracherkennung mit einer künstlichen Stimme zu testen, öffne **Settings → Speech recognition** und wähle **Run check**.
 
 > N3 Voice hieß früher Private Flow. In dieser Version tragen der Download, das Installationsprogramm und der Eintrag im Startmenü noch den alten Namen. Die Oberfläche ist auf Englisch.
 
@@ -36,7 +36,7 @@ Du brauchst Windows 10 oder 11 auf x64 und etwa 0,4 GB Speicherplatz. Mit einer 
 2. Drücke **Strg + Alt + Leertaste** und sprich.
 3. Drücke noch einmal **Strg + Alt + Leertaste**. Der Text erscheint dort, wo du angefangen hast.
 
-Mit **Esc** verwirfst du die Aufnahme. Wechselst du das Fenster, bevor der Text fertig ist, landet er in der Zwischenablage. Füge ihn dann mit **Strg + V** ein.
+Mit **Esc** verwirfst du die Aufnahme. Wechselst du das Fenster, bevor der Text fertig ist, landet er meist in der Zwischenablage. Füge ihn dann mit **Strg + V** ein. Ist die Zwischenablage nicht verfügbar, verweist dich die App auf **Copy text** auf der Seite **Dictate**.
 
 Du willst die Tasten beim Sprechen lieber gedrückt halten? Wähle **Hold to talk** unter **Settings → Shortcuts**.
 
@@ -80,13 +80,19 @@ Du hast schon eine Aufnahme? Wähle **Import recording** für WAV, MP3, M4A, MP4
 
 ## Was deinen PC verlässt
 
-Ton nie. Die Anzeige oben im Fenster zeigt **On this PC** oder **API in use**. Text verlässt den PC nur, wenn du einen Onlinedienst einrichtest und Concise oder Besprechungsnotizen per API wählst. Außerdem lädt N3 Voice Modelle aus dem Internet und sucht nach Updates.
+Ton nie. Text verlässt den PC nur, wenn du eines davon wählst:
+
+Einen Onlinedienst für Concise oder Besprechungsnotizen per API. Die Anzeige oben im Fenster zeigt dann **API in use**.
+
+Einen Netzwerkordner unter **Settings → Meeting defaults → Write notes to a folder**. N3 Voice speichert dort die Notizen jeder Besprechung, und die Anzeige zeigt **Network notes**. Bei einem Ordner auf deinem PC steht dort **Notes folder**. Ein Cloudprogramm, das diesen Ordner synchronisiert, kann die Dateien hochladen.
+
+Sonst zeigt die Anzeige **On this PC**. Außerdem lädt N3 Voice Modelle aus dem Internet und sucht nach Updates.
 
 ## Probleme lösen
 
 | Was du siehst | Was hilft |
 | --- | --- |
-| Es wird nichts eingefügt | Lass **Strg** und **Alt** los und bleib im selben Fenster. Der Text liegt in der Zwischenablage. Passwortfelder werden immer übersprungen. |
+| Es wird nichts eingefügt | Lass **Strg** und **Alt** los und bleib im selben Fenster. Drücke dann **Strg + V** oder wähle **Copy text** auf der Seite **Dictate**, wenn die App darauf hinweist. Passwortfelder, die Windows erkennt, werden übersprungen. Manche Apps kennzeichnen ihre nicht. Diktiere deshalb nicht, solange ein solches Feld ausgewählt ist. |
 | Kein Ton vom Mikrofon | Wähle dein Mikrofon unter **Settings → Microphone and speakers** und prüfe, ob es stummgeschaltet ist. |
 | Die Visual C++-Laufzeit fehlt | Installiere sie [von Microsoft](https://aka.ms/vs/17/release/vc_redist.x64.exe) und starte die Installation erneut. |
 | Windows blockiert die App | Die App hat noch keine Herausgebersignatur für Windows. Smart App Control kann sie deshalb blockieren. Die blockierte Datei steht in der Ereignisanzeige unter **CodeIntegrity**. |
@@ -96,7 +102,9 @@ Ton nie. Die Anzeige oben im Fenster zeigt **On this PC** oder **API in use**. T
 
 N3 Voice bietet neue Versionen selbst an. Du kannst auch unter **Settings → About and updates** nachsehen.
 
-Exportiere vor dem Deinstallieren die Besprechungen, die du behalten willst. Führe dann diesen Befehl in PowerShell aus. Er listet auf, was gelöscht wird, und fragt vorher nach.
+Beim Deinstallieren werden deine Besprechungen, Sprachmemos, WAV-Aufnahmen und gespeicherten Testclips endgültig gelöscht, ebenso alles andere in `%LOCALAPPDATA%\PrivateFlow`. Exportiere vorher die Besprechungen und kopiere die Memos und Dateien, die du behalten willst. Die Testclips liegen in `%USERPROFILE%\PrivateFlowEvaluation\dictation-clips`.
+
+Führe dann diesen Befehl in PowerShell aus. Er listet auf, was gelöscht wird, und fragt vorher nach.
 
 `powershell -NoProfile -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\Programs\PrivateFlow\scripts\uninstall.ps1"`
 
